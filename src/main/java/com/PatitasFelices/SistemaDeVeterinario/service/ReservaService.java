@@ -22,6 +22,11 @@ public class ReservaService {
         return c != null && reglaService.esVip(c);
     }
 
+    public boolean estaBloqueado(String dni) {
+        Cliente c = clienteService.buscarPorDni(dni);
+        return c != null && reglaService.tieneReservaBloqueada(c);
+    }
+
     public synchronized Cita reservar(Long servicioId, LocalDate fecha, String hora,
                                       String nombre, String dni, String telefono, String email,
                                       String nombreMascota, String especie, String raza,
@@ -29,6 +34,7 @@ public class ReservaService {
                                       String metodoPago) {
 
         Cliente existente = clienteService.buscarPorDni(dni);
+        if (existente != null && reglaService.tieneReservaBloqueada(existente)) return null;
         boolean vip = existente != null && reglaService.esVip(existente);
 
         if (!horarioService.estaLibre(fecha, hora, vip)) return null;
@@ -44,7 +50,7 @@ public class ReservaService {
             cliente.setEmail(email);
         } else {
             cliente = clienteService.guardar(
-                    new Cliente(null, nombre, dni, telefono, email, 0, 0.0, LocalDate.now(), 0));
+                    new Cliente(null, nombre, dni, telefono, email, 0, 0.0, LocalDate.now()));
         }
 
         String sexoFinal = (sexo == null || sexo.isBlank()) ? null : sexo;
@@ -60,11 +66,9 @@ public class ReservaService {
         }
 
 
-        boolean gratisPorCitas = reglaService.tieneServicioGratis(cliente);   // RN-04
-        double monto = reglaService.calcularMonto(cliente, mascota, servicio, metodoPago);
+        double monto = reglaService.calcularMonto(cliente, mascota, servicio);
 
 
-        cliente.setCitasEsteMes(gratisPorCitas ? 0 : cliente.getCitasEsteMes() + 1);
         cliente.setGastoTotal(cliente.getGastoTotal() + monto);
         clienteService.guardar(cliente);
 

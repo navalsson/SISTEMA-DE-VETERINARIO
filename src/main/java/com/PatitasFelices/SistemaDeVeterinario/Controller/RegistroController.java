@@ -52,7 +52,6 @@ public class RegistroController {
         if (guardado == null) {
             cliente.setCitasCompletadas(0);
             cliente.setGastoTotal(0.0);
-            cliente.setCitasEsteMes(0);
             guardado = clienteService.guardar(cliente);
         }
 

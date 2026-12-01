@@ -29,7 +29,7 @@
                     <tr>
                         <th>Nombre</th><th>DNI</th><th>Teléfono</th><th>Email</th>
                         <th>Citas Completadas</th>
-                        <th>Citas este mes</th>
+                        <th>Inasistencias</th>
                         <th>Gasto acumulado</th>
                         <th>Beneficios</th>
                         <th>Acciones</th>
@@ -42,7 +42,7 @@
                         <td th:text="${cliente.telefono}"></td>
                         <td th:text="${cliente.email}"></td>
                         <td th:text="${cliente.citasCompletadas}"></td>
-                        <td th:text="${cliente.citasEsteMes}"></td>
+                        <td th:text="${reglas.contarInasistencias(cliente)}"></td>
 
                         <td>
                             <strong th:text="'S/ ' + ${#numbers.formatDecimal(cliente.gastoTotal, 1, 2)}"></strong>
@@ -56,7 +56,7 @@
                         <td>
                             <span th:if="${reglas.tieneDescuentoFidelidad(cliente)}" class="badge text-white" style="background-color:#2E7D32;">15% dscto</span>
                             <span th:if="${reglas.esVip(cliente)}" class="badge bg-warning text-dark">VIP</span>
-                            <span th:if="${reglas.tieneServicioGratis(cliente)}" class="badge bg-primary">Servicio gratis</span>
+                            <span th:if="${reglas.tieneReservaBloqueada(cliente)}" class="badge bg-danger">Reserva bloqueada</span>
                         </td>
                         <td>
                             <a th:href="@{/admin/clientes/editar/{id}(id=${cliente.id})}"

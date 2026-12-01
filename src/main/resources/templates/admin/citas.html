@@ -36,10 +36,7 @@
                         <td th:text="${cita.servicio.nombre}"></td>
                         <td th:text="${#temporals.format(cita.fechaHora, 'dd MMM - hh:mm a')}"></td>
                         <td>
-                            <span th:if="${cita.metodoPago == 'Tarjeta'}"
-                                  class="badge text-white" style="background-color:#2E7D32;">Tarjeta (5% dscto)</span>
-                            <span th:unless="${cita.metodoPago == 'Tarjeta'}"
-                                  class="badge bg-secondary" th:text="${cita.metodoPago}">Efectivo</span>
+                            <span class="badge bg-secondary" th:text="${cita.metodoPago}">Efectivo</span>
                             <br>
                             <small th:text="'S/ ' + ${#numbers.formatDecimal(cita.montoPagado, 1, 2)}"></small>
                         </td>

@@ -27,13 +27,13 @@ public class DatosIniciales {
             if (clienteRepo.count() == 0) {
 
                 clienteRepo.save(new Cliente(null, "Juan Pérez", "45678912", "987654321", "juan@example.com",
-                        4, 150.0, LocalDate.of(2025, 3, 10), 0));
+                        4, 150.0, LocalDate.of(2025, 3, 10)));
 
                 clienteRepo.save(new Cliente(null, "María Torres", "41234567", "945112233", "maria@example.com",
-                        1, 290.0, LocalDate.of(2026, 1, 5), 1));
+                        1, 290.0, LocalDate.of(2026, 1, 5)));
 
                 clienteRepo.save(new Cliente(null, "Lucía Gómez", "48765432", "912334556", "lucia@example.com",
-                        2, 120.0, LocalDate.of(2024, 8, 20), 2));
+                        2, 120.0, LocalDate.of(2024, 8, 20)));
             }
 
 

@@ -38,10 +38,7 @@
                         <td th:text="${venta.producto.nombre}"></td>
                         <td th:text="${venta.cantidad}"></td>
                         <td>
-                            <span th:if="${venta.metodoPago == 'Tarjeta'}"
-                                  class="badge text-white" style="background-color:#2E7D32;">Tarjeta (5% dscto)</span>
-                            <span th:unless="${venta.metodoPago == 'Tarjeta'}"
-                                  class="badge bg-secondary" th:text="${venta.metodoPago}">Efectivo</span>
+                            <span class="badge bg-secondary" th:text="${venta.metodoPago}">Efectivo</span>
                         </td>
                         <td>
                             <strong th:text="'S/ ' + ${#numbers.formatDecimal(venta.monto, 1, 2)}"></strong>

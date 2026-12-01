@@ -35,15 +35,13 @@ public class Cliente {
     @DecimalMin(value = "0.0", message = "El gasto no puede ser negativo")
     private double gastoTotal;
     private LocalDate fechaRegistro;
-    @Min(value = 0, message = "No puede ser negativo")
-    private int citasEsteMes;
 
     public Cliente() {
     }
 
     public Cliente(Long id, String nombre, String dni, String telefono, String email,
                    int citasCompletadas, double gastoTotal,
-                   LocalDate fechaRegistro, int citasEsteMes) {
+                   LocalDate fechaRegistro) {
         this.id = id;
         this.nombre = nombre;
         this.dni = dni;
@@ -52,7 +50,6 @@ public class Cliente {
         this.citasCompletadas = citasCompletadas;
         this.gastoTotal = gastoTotal;
         this.fechaRegistro = fechaRegistro;
-        this.citasEsteMes = citasEsteMes;
     }
 
     public Long getId() { return id; }
@@ -79,6 +76,4 @@ public class Cliente {
     public LocalDate getFechaRegistro() { return fechaRegistro; }
     public void setFechaRegistro(LocalDate fechaRegistro) { this.fechaRegistro = fechaRegistro; }
 
-    public int getCitasEsteMes() { return citasEsteMes; }
-    public void setCitasEsteMes(int citasEsteMes) { this.citasEsteMes = citasEsteMes; }
 }
