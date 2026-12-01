@@ -35,12 +35,6 @@ public class ConfirmacionController {
             beneficios.add("Baño gratis para " + mascota.getNombre() + " (más de "
                     + ReglaNegocioService.MESES_BENEFICIO_MASCOTA + " meses)");
         }
-
-
-        if (cita.getMontoPagado() == 0 && !banoGratis) {
-            beneficios.add("Cita gratis por tus 3 citas del mes");
-        }
-
         model.addAttribute("cita", cita);
         model.addAttribute("beneficios", beneficios);
         return "usuario/confirmacion";

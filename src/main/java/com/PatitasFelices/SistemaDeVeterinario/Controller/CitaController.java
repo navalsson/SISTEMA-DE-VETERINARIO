@@ -83,6 +83,9 @@ public class CitaController {
                         @RequestParam(required = false) Double peso,
                         @RequestParam String metodoPago) {
 
+        if (reservaService.estaBloqueado(dni))
+            return "redirect:/admin/citas/nuevo?bloqueada=true";
+
         int edadMeses = "anios".equals(unidadEdad) ? edad * 12 : edad;   // se guarda siempre en meses
 
         Cita cita = reservaService.reservar(servicioId, fecha, hora, nombre, dni, telefono,

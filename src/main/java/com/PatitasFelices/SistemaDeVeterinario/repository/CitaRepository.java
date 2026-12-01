@@ -10,4 +10,6 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
     boolean existsByMascotaId(Long mascotaId);
 
     boolean existsByServicioId(Long servicioId);
+
+    long countByClienteIdAndEstado(Long clienteId, String estado);
 }

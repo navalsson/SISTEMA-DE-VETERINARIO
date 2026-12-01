@@ -69,7 +69,7 @@ public class VentaService {
             return "Stock insuficiente: para esta venta el máximo es " + disponible + " unidades.";
 
 
-        double nuevoMonto = reglaService.calcularMonto(cliente, producto.getPrecio() * cantidad, metodoPago);
+        double nuevoMonto = reglaService.calcularMonto(cliente, producto.getPrecio() * cantidad);
 
 
         double gasto = cliente.getGastoTotal() - v.getMonto() + nuevoMonto;

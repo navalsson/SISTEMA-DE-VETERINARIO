@@ -27,13 +27,13 @@ public class CompraService {
         Cliente cliente = clienteService.buscarPorDni(dni);
         if (cliente == null) {
             cliente = clienteService.guardar(
-                    new Cliente(null, nombre, dni, telefono, email, 0, 0.0, LocalDate.now(), 0));
+                    new Cliente(null, nombre, dni, telefono, email, 0, 0.0, LocalDate.now()));
         } else {
             cliente.setTelefono(telefono);
             cliente.setEmail(email);
         }
 
-        double monto = reglaService.calcularMonto(cliente, producto.getPrecio() * cantidad, metodoPago);
+        double monto = reglaService.calcularMonto(cliente, producto.getPrecio() * cantidad);
         cliente.setGastoTotal(cliente.getGastoTotal() + monto);
         clienteService.guardar(cliente);   // JPA: guardar el nuevo gasto acumulado
 

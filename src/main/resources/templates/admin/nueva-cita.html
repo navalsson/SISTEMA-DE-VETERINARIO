@@ -19,6 +19,9 @@
             No se pudo crear la cita: el horario está ocupado, la fecha ya pasó, es domingo
             o es un horario exclusivo para clientes VIP.
         </div>
+        <div class="alert alert-danger small" style="max-width:600px;" th:if="${param.bloqueada}">
+            No se puede crear la cita: el cliente tiene dos o más citas con estado No Show.
+        </div>
 
         <div class="card border-0 shadow-sm p-4" style="max-width:600px;">
             <form th:action="@{/admin/citas/crear}" method="post">
@@ -118,7 +121,7 @@
                         <label for="metodoPago" class="form-label fw-bold small">Método de pago</label>
                         <select class="form-select" id="metodoPago" name="metodoPago" required>
                             <option value="Efectivo">Efectivo</option>
-                            <option value="Tarjeta">Tarjeta (5% dscto)</option>
+                            <option value="Tarjeta">Tarjeta</option>
                         </select>
                     </div>
                 </div>

@@ -36,8 +36,14 @@ public class ReservaController {
     }
 
     @GetMapping("/reserva1")
-    public String paso1(Model model) {
+    public String paso1(Authentication auth,
+                        @RequestParam(required = false) boolean bloqueada,
+                        Model model) {
         model.addAttribute("servicios", servicioService.listarActivos());
+        Cliente cliente = clienteLogueado(auth);
+        if (bloqueada || (cliente != null && reservaService.estaBloqueado(cliente.getDni()))) {
+            model.addAttribute("errorBloqueo", "No puedes reservar: tienes dos o más citas con estado No Show.");
+        }
         return "usuario/reserva1";
     }
 
@@ -51,6 +57,8 @@ public class ReservaController {
 
 
         Cliente cliente = clienteLogueado(auth);
+        if (cliente != null && reservaService.estaBloqueado(cliente.getDni()))
+            return "redirect:/usuario/reserva1?bloqueada=true";
         boolean vip = cliente != null && reservaService.esVip(cliente.getDni());
         boolean domingo = fecha.getDayOfWeek() == DayOfWeek.SUNDAY;
 
@@ -73,6 +81,8 @@ public class ReservaController {
                         Model model) {
         Cliente cliente = clienteLogueado(auth);
         if (cliente == null) return "redirect:/usuario/inicio";
+        if (reservaService.estaBloqueado(cliente.getDni()))
+            return "redirect:/usuario/reserva1?bloqueada=true";
 
         model.addAttribute("servicio", servicioService.buscarPorId(servicioId));
         model.addAttribute("fecha", fecha);
@@ -100,6 +110,8 @@ public class ReservaController {
 
         Cliente cliente = clienteLogueado(auth);
         if (cliente == null) return "redirect:/usuario/inicio";
+        if (reservaService.estaBloqueado(cliente.getDni()))
+            return "redirect:/usuario/reserva1?bloqueada=true";
 
         int edadMeses = "anios".equals(unidadEdad) ? edad * 12 : edad;
 
